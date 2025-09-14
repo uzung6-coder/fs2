@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: financial-dashboard
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: OPENDART_API_KEY
+        sync: false
